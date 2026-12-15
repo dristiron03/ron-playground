@@ -65,9 +65,9 @@ button { color: inherit; }
   font-size: clamp(2.45rem, 10.8vw, 5.3rem);
   font-weight: 850;
   line-height: .99;
-  letter-spacing: -.086em;
+  letter-spacing: -.065em;
 }
-.hero h1 em { font: italic 400 .99em/1 var(--serif); color: var(--purple); letter-spacing: -.08em; }
+.hero h1 em { font: italic 400 .99em/1 var(--serif); color: var(--purple); letter-spacing: -.067em; }
 .lede { max-width: 37ch; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
 .hero .button { margin-top: 21px; }
 
@@ -179,7 +179,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: 4px 5px var(--ink); }
   .shell { width: min(1120px, 100% - 64px); }
   .site-header { min-height: 74px; }
   .hero { grid-template-columns: 1.19fr 1fr; align-items: center; gap: 32px; padding-block: 60px 53px; }
-  .hero h1 { font-size: clamp(2.65rem, 6.23vw, 5.3rem); }
+  .hero h1 { font-size: clamp(2.65rem, 6.05vw, 5.1rem); }
   .hero-art { min-height: clamp(255px, 31vw, 365px); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .card-body { padding: 16px 66px 20px 20px; }

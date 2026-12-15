@@ -2,43 +2,50 @@
 
 Nobody asked. I built it anyway. Small, strange and occasionally useful internet experiments inspired by everyday Indian life, built with AI assistance.
 
+[Play the playground](https://dristiron03.github.io/ron-playground/)
+
 ## Run locally
 
-No dependencies to install. With Node.js and Python 3 available:
+Requires Node.js and Python 3. There are no dependencies to install.
 
 ```sh
 npm test
 npm run dev
 ```
 
-Open http://localhost:8000. The HTML also works directly in a browser; a local server is recommended for consistent browser behavior and clipboard support.
+Open [localhost:8000](http://localhost:8000). Each experiment lives in its own folder and runs entirely in the browser. Pages and asset paths are relative so the same files work under the GitHub Pages repository subpath.
 
 ## Experiments
 
-| ID | Experiment | Status |
-| --- | --- | --- |
-| 001 | Resignation simulator | Initial implementation |
-| 002 | Virtual chai tapri | Planned |
-| 003 | Survive a family function | Planned |
-| 004 | Internet in 2008 | Planned |
+| ID | Experiment | Status | Build prompt |
+| --- | --- | --- | --- |
+| 001 | [Resignation Simulator](experiments/resignation/) | Live | [Prompt history](prompts/001-resignation.md) |
+| 002 | [Virtual Chai Tapri](experiments/chai-tapri/) | Live | [Prompt history](prompts/002-chai-tapri.md) |
+| 003 | Survive a Family Function | Planned | — |
+| 004 | Internet in 2008 | Planned | — |
 
-The first experiment uses scripted intent matching and dialogue, not a live language model. No accounts, API keys, database, analytics, or backend. Static hosting is sufficient.
+### 001 Resignation Simulator
 
-## Publish to GitHub
+**Hook** — I built a website where you can resign without actually resigning.
 
-From this directory, using an authenticated GitHub CLI (`gh auth login` if needed):
+- 0–3s — Choose “I’m burnt out.” and show “Arre, take Friday off.”
+- 3–7s — Ask to start the notice period and show the resolve meter climb.
+- 7–11s — Offer to document the handover, then request written acknowledgement.
+- 11–15s — Hold on “Resignation acknowledged.” and the final resolve.
 
-```sh
-git init -b main
-git add .
-git commit -m "Initial playground and resignation simulator"
-gh repo create ron-playground --public --source=. --remote=origin --push
-```
+### 002 Virtual Chai Tapri
 
-If you prefer GitHub's website, create an empty public repository called `ron-playground`, then follow its push instructions. For GitHub Pages, open Settings → Pages and select Deploy from a branch → main → / (root). The project uses relative asset paths, so a repository subpath is supported. This repository is not yet published or deployed. Public visibility does not automatically grant an open-source license; choose a license before encouraging redistribution.
+**Hook** — I built a chai tapri you can visit without leaving your desk.
 
-## Continue in Codex
+- 0–3s — Open on the awning and the lit chai sign at dusk.
+- 3–6s — Pick Cutting and tap “Pour my chai.”
+- 6–11s — Show the half-full glass, rising steam, and the timer dropping from 5:00.
+- 11–15s — Pause on the first sip, then resume as the shot closes.
 
-Open this folder as a local project or connect the published repository in Codex. `AGENTS.md` defines the reusable build constraints. Each experiment has a corresponding prompt under `prompts/`.
+## Deployment
 
-Suggested next task: build the virtual chai tapri, using CSS/SVG scenery, optional locally bundled rights-cleared audio and a five-minute break timer. Keep all interactions in the browser.
+[GitHub Pages](https://github.com/dristiron03/ron-playground/settings/pages) publishes `main` from `/ (root)`. The `.nojekyll` file tells Pages to serve the static files directly. Push changes to `main` to publish them.
+
+## Add an experiment
+
+Read [AGENTS.md](AGENTS.md) for the build constraints. Add a new folder under `experiments/`, link it from the playground, and record the actual build prompt and 15-second demo in `prompts/`. Update the experiment status here when it ships.

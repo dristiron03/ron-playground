@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241a30">
+  <meta name="description" content="Pull up a stool at a virtual Indian chai tapri and take a five-minute break.">
+  <title>Virtual Chai Tapri — ron / playground</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="break-timer.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell tapri-shell">
+    <a class="brand" href="../../">ron<span>/</span>playground</a>
+    <a class="nav-link" href="../../#experiments"><span aria-hidden="true">←</span> Experiments</a>
+  </header>
+  <main class="shell tapri-shell">
+    <header class="tapri-intro">
+      <p class="kicker"><span class="signal" aria-hidden="true"></span> 02 / A five-minute break</p>
+      <h1>Virtual <em>Chai Tapri</em></h1>
+      <p>Chai garam. Pull up a stool.</p>
+    </header>
+
+    <div class="tapri">
+      <div class="scene" id="scene" data-tea="adrak" aria-hidden="true">
+        <div class="street"></div>
+        <div class="monsoon"></div>
+        <div class="stall">
+          <div class="awning"></div>
+          <div class="shop-sign" lang="hi">चाय</div>
+          <div class="bulb"></div>
+          <div class="glass-jar"></div>
+          <div class="kettle"></div>
+          <div class="counter"></div>
+          <div class="chai-cup">
+            <div class="steam"><i></i><i></i><i></i></div>
+            <div class="glass"><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order">
+        <fieldset id="tea-menu">
+          <legend class="kicker">Pick your chai</legend>
+          <div class="menu">
+            <label><input type="radio" name="tea" value="adrak" checked><span>Adrak</span></label>
+            <label><input type="radio" name="tea" value="elaichi"><span>Elaichi</span></label>
+            <label><input type="radio" name="tea" value="cutting"><span>Cutting</span></label>
+          </div>
+        </fieldset>
+        <div class="break">
+          <span class="time" id="time" role="timer" aria-label="Time remaining">5:00</span>
+          <div class="time-track" id="time-track" aria-hidden="true"></div>
+          <p class="break-status" id="break-status" role="status">Your break starts when the chai is poured.</p>
+        </div>
+        <div class="actions">
+          <button class="button pour" id="pour" type="button">Pour my chai</button>
+          <button class="reset" id="reset" type="button" hidden>Reset</button>
+        </div>
+        <noscript><p>Enable JavaScript to pour a chai and start the timer.</p></noscript>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

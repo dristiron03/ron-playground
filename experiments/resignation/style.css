@@ -1,7 +1,7 @@
 .game-shell { max-width: 690px; }
 .game-intro { padding-block: 24px 18px; }
-.game-intro h1 { margin-block: 5px 8px; font-size: clamp(2.15rem, 9vw, 3.8rem); line-height: 1.04; font-weight: 850; letter-spacing: -.078em; }
-.game-intro h1 em { font: italic 400 1em/1 var(--serif); color: var(--purple); letter-spacing: -.076em; }
+.game-intro h1 { margin-block: 5px 8px; font-size: clamp(2.15rem, 9vw, 3.8rem); line-height: 1.04; font-weight: 850; letter-spacing: -.055em; }
+.game-intro h1 em { font: italic 400 1em/1 var(--serif); color: var(--purple); letter-spacing: -.055em; }
 .game-intro > p:last-child { color: var(--muted); font-size: clamp(.9rem, 2.5vw, 1rem); }
 .game { overflow: hidden; border: 1px solid var(--ink); border-radius: 15px; background: var(--white); box-shadow: 4px 4px #d6cbe2; }
 .game-header { display: flex; align-items: center; gap: 10px; padding: 10px 13px; background: #33254e; color: #fff; }
@@ -48,6 +48,8 @@ progress::-moz-progress-bar { border-radius: 10px; background: var(--purple); }
 .send { flex: none; padding-inline: 10px; gap: 5px; font-size: .88rem; }
 
 .result { padding: 14px; border-top: 1px solid #c9b9db; background: #f7fbe9; }
+.result[data-outcome="negotiating"] { background: #fff3d9; }
+.result[data-outcome="retained"] { background: #fce9ef; }
 .result h2 { margin-block: 3px; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.15; letter-spacing: -.04em; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
 .copy-status:not(:empty) { margin-top: 8px; font-size: .84rem; }
