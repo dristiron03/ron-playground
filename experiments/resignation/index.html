@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e9"><title>Resignation Simulator — ron / playground</title><link rel="stylesheet" href="../../assets/style.css"></head><body><main class="shell game-shell"><header class="top"><a class="brand" href="../../">ron<span>/</span>playground</a><a class="mono" href="../../">← ALL EXPERIMENTS</a></header><section class="game-intro"><div class="eyebrow"><span class="dot"></span> EXP. 001 / CORPORATE SURVIVAL</div><h1>Quit without <em>quitting.</em></h1><p>You're leaving. Your manager has other plans. Stay firm through a very fictional Indian corporate conversation.</p></section><section class="game" aria-label="Resignation simulation"><div class="game-top"><div class="avatar" aria-hidden="true">M</div><div><strong>Your manager</strong><small>Online · fictional simulation</small></div><button class="reset" id="reset" type="button">Restart</button></div><div class="meter"><span class="mono">RESOLVE</span><div class="track" role="progressbar" aria-label="Resolve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="meter"><div class="fill" id="fill" style="width:60%"></div></div><span class="mono" id="score">60%</span></div><div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div><div id="result" class="result" hidden><h2 id="result-title"></h2><p id="result-description"></p><button id="share" class="secondary" type="button">Copy result</button><button id="again" class="secondary" type="button">Play again</button><div id="status" class="status" role="status"></div></div><form id="composer" class="composer"><div class="choices" id="choices" aria-label="Suggested replies"></div><div class="input-row"><textarea id="reply" aria-label="Your reply" placeholder="Or type your own reply…" maxlength="400" rows="2"></textarea><button class="primary send" type="submit">Send ↑</button></div><p class="game-note">Scripted satire, not a real AI chat or employment advice. Your messages stay in this tab.</p></form></section><footer><span>Made for the curious.</span><span class="mono">NO DATA COLLECTED BY THE APP</span></footer></main><script src="game.js" defer></script><script src="ui.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="Quit without actually quitting in a fictional Indian workplace chat.">
+  <title>Resignation Simulator — ron / playground</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell game-shell">
+    <a class="brand" href="../../">ron<span>/</span>playground</a>
+    <a class="nav-link" href="../../#experiments"><span aria-hidden="true">←</span> Experiments</a>
+  </header>
+  <main class="shell game-shell">
+    <section class="game-intro" aria-labelledby="game-title">
+      <p class="kicker"><span class="signal" aria-hidden="true"></span> 01 / Workplace satire</p>
+      <h1 id="game-title">Quit without <em>quitting.</em></h1>
+      <p>You’re leaving. Your manager has four chances to change your mind.</p>
+    </section>
+
+    <section class="game" aria-label="Resignation Simulator">
+      <div class="game-header">
+        <span class="avatar" aria-hidden="true">M</span>
+        <div><strong>Your manager</strong><small>Fictional workplace chat</small></div>
+        <button class="restart" id="restart" type="button">Restart</button>
+      </div>
+      <div class="meter">
+        <div class="meter-labels">
+          <label class="kicker" for="resolve">Resolve <span id="score" aria-hidden="true">60%</span></label>
+          <span class="kicker" id="round">Reply 1 of 4</span>
+        </div>
+        <progress id="resolve" max="100" value="60">60%</progress>
+      </div>
+      <div class="messages" id="messages" role="log" aria-label="Conversation" tabindex="0"></div>
+      <p class="typing" id="typing" role="status"></p>
+      <noscript><p class="game-note">Enable JavaScript to play the simulation.</p></noscript>
+
+      <form class="composer" id="composer">
+        <div role="group" aria-label="Suggested replies" class="choices" id="choices"></div>
+        <div class="input-row">
+          <label class="sr-only" for="reply">Your reply</label>
+          <input id="reply" type="text" placeholder="Or type a reply…" autocomplete="off" maxlength="400" required>
+          <button class="button send" id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </div>
+      </form>
+
+      <div class="result" id="result" hidden>
+        <p class="kicker">Exit interview</p>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-description"></p>
+        <div class="result-actions">
+          <button class="button" id="copy" type="button">Copy result</button>
+          <button class="restart" id="again" type="button">Play again</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+        <textarea id="copy-text" aria-label="Result text" rows="2" readonly hidden></textarea>
+      </div>
+    </section>
+    <p class="game-note">Scripted satire. Keep replies fictional. They stay in this tab.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+.game-shell { max-width: 690px; }
+.game-intro { padding-block: 24px 18px; }
+.game-intro h1 { margin-block: 5px 8px; font-size: clamp(2.15rem, 9vw, 3.8rem); line-height: 1.04; font-weight: 850; letter-spacing: -.078em; }
+.game-intro h1 em { font: italic 400 1em/1 var(--serif); color: var(--purple); letter-spacing: -.076em; }
+.game-intro > p:last-child { color: var(--muted); font-size: clamp(.9rem, 2.5vw, 1rem); }
+.game { overflow: hidden; border: 1px solid var(--ink); border-radius: 15px; background: var(--white); box-shadow: 4px 4px #d6cbe2; }
+.game-header { display: flex; align-items: center; gap: 10px; padding: 10px 13px; background: #33254e; color: #fff; }
+.game-header small { display: block; color: #ecddff; font-size: .73rem; }
+.avatar { flex: none; display: grid; place-items: center; width: 37px; aspect-ratio: 1; border-radius: 50%; background: var(--lavender); color: var(--ink); font-weight: 850; }
+.restart { min-height: 44px; padding: 5px 11px; border: 1px solid currentColor; border-radius: 8px; background: transparent; font-size: .83rem; font-weight: 750; cursor: pointer; }
+.game-header .restart { margin-left: auto; }
+.game-header .restart:focus-visible { outline-color: var(--lime); }
+.restart:hover { background: #ac8bf72d; }
+
+.meter { padding: 8px 13px 11px; border-bottom: 1px solid #c9b9db; }
+.meter-labels { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.meter-labels label { color: var(--ink); }
+.meter-labels label span { padding-left: .25em; color: var(--purple); }
+progress { display: block; width: 100%; height: 7px; margin-top: 5px; appearance: none; border: 0; border-radius: 10px; overflow: hidden; background: #e6dcef; color: var(--purple); }
+progress::-webkit-progress-bar { background: #e6dcef; }
+progress::-webkit-progress-value { border-radius: 10px; background: var(--purple); transition: width .2s ease; }
+progress::-moz-progress-bar { border-radius: 10px; background: var(--purple); }
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 105px;
+  max-height: clamp(146px, 24dvh, 240px);
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding: 13px;
+  background: radial-gradient(#6c57721b 1px, transparent 1.2px) 0 0 / 13px 13px, #eee5f8;
+}
+.messages:focus-visible { outline-offset: -4px; }
+.message { flex: none; align-self: flex-start; max-width: min(90%, 45ch); padding: 8px 10px; border: 1px solid #c9b9db; border-radius: 3px 11px 11px; background: white; font-size: .91rem; overflow-wrap: anywhere; }
+.message.you { align-self: flex-end; border-color: #92a34b; border-radius: 11px 3px 11px 11px; background: var(--lime); }
+.typing { min-height: 23px; padding: 1px 13px; background: #eee5f8; color: var(--muted); font-size: .75rem; }
+
+.composer { display: grid; gap: 10px; padding: 11px 13px 13px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { min-height: 44px; padding: 5px 10px; border: 1px solid #ad9abf; border-radius: 7px; background: #f8f2fe; font-size: .82rem; font-weight: 650; line-height: 1.25; text-align: left; cursor: pointer; }
+.choice:not([aria-disabled="true"]):hover { border-color: var(--purple); background: #ece0ff; }
+.composer[aria-busy="true"] .choice, .send[aria-disabled="true"] { opacity: .68; cursor: wait; }
+.input-row { display: flex; align-items: stretch; gap: 7px; }
+.input-row input, .result textarea { width: 100%; min-width: 0; border: 1px solid #ad9abf; border-radius: 8px; background: #fff; color: var(--ink); padding: 8px 10px; font: inherit; }
+.input-row input::placeholder { color: var(--muted); }
+.send { flex: none; padding-inline: 10px; gap: 5px; font-size: .88rem; }
+
+.result { padding: 14px; border-top: 1px solid #c9b9db; background: #f7fbe9; }
+.result h2 { margin-block: 3px; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.15; letter-spacing: -.04em; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.copy-status:not(:empty) { margin-top: 8px; font-size: .84rem; }
+.result textarea { margin-top: 5px; resize: vertical; }
+.game-note { margin: 12px 0 28px; color: var(--muted); font-size: .78rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 660px) {
+  .game-intro { padding-block: 35px 22px; }
+  .game-header, .meter, .messages, .composer, .result { padding-inline: 19px; }
+  .typing { padding-inline: 19px; }
+}
